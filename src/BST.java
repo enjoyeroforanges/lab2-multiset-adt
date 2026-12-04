@@ -29,7 +29,7 @@ public class BST {
 
 
     public boolean isEmpty() {
-        return false; // TODO implement me!
+        return left == null && right == null;
     }
 
     public boolean contains(int item) {
@@ -47,29 +47,77 @@ public class BST {
 
 
     public void insert(int item) {
-
+        root = item;
     }
 
 
     public void delete(int item) {
-
+        if (root == item){
+            deleteRoot();
+        }
+        else if(root > item){
+            left.delete(item);
+        }
+        else{
+            right.delete(item);
+        }
     }
 
     private void deleteRoot() {
-
+        if (left.isEmpty() && right.isEmpty()){
+            root = null;
+            right = null;
+            left = null;
+        }
+        else if (left.isEmpty()){
+            root = right.root;
+            left = right.left;
+            right = right.right;
+        }
+        else if (right.isEmpty()){
+            root = left.root;
+            right = left.right;
+            left = left.left;
+        }
+        else{
+            root = left.extractMax();
+        }
     }
 
 
     private int extractMax() {
-        return -1;
+        if (right.isEmpty()){
+            int max_item = root;
+            deleteRoot();
+            return max_item;
+        }
+        else{
+            return right.extractMax();
+        }
     }
 
     public int height() {
-        return -1;
+        if (isEmpty()){
+            return 0;
+        }
+        else {
+            return Math.max(left.height(), right.height()) + 1;
+        }
     }
 
     public int count(int item) {
-        return -1;
+        if (isEmpty()){
+            return 0;
+        }
+        else if (root > item){
+            return left.count(item);
+        }
+        else if (root < item){
+            return right.count(item);
+        }
+        else{
+            return 1 + right.count(item);
+        }
     }
 
     public int getSize() {

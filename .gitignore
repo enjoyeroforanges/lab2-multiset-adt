@@ -1,0 +1,11 @@
+# IntelliJ build output
+out/
+
+# Compiled class files
+*.class
+
+# Nested separate repo
+team-project/
+
+# Scratch files
+test/something.java
